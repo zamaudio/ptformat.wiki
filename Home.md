@@ -3,12 +3,14 @@
 With exception to the header of the PT session file, it seems that everything consists of blocks.
 Blocks have a very clear structure:
 
+```
 struct block_t {
  uint8_t blockMarker; // 0x5a
  uint16_t blockType; // many options, they might have to do with a certain data structure inside the data block, but I haven't found very strict 'rules' yet.
  uint32_t dataSize;
  uint8_t[dataSize] data
 }
+```
 
 I have a strong suspicion that the data inside a block always starts with a content type, determined by a uint16. As far as I can remember, every block has had one so far. It is possible that this depends on the blockType.
 The data part can contain more blocks, which each again follow the block_t structure.
